@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1><%= @newsletter.title %></h1>
+    
+    <div style="margin: 20px 0;">
+      <%= @newsletter.content.html_safe %>
+    </div>
+    
+    <hr style="margin: 30px 0;">
+    
+    <p style="font-size: 12px; color: #666;">
+      You're receiving this email because you're subscribed to our newsletter.
+      <br>
+      <a href="<%= @unsubscribe_url %>">Unsubscribe</a> | 
+      <a href="<%= root_url %>">Visit our website</a>
+    </p>
+  </body>
+</html> 
