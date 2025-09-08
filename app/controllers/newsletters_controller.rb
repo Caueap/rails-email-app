@@ -79,8 +79,21 @@ class NewslettersController < ApplicationController
 
   def schedule
     scheduled_at = params[:scheduled_at]
-    @newsletter.schedule_for(scheduled_at)
-    render json: { message: 'Newsletter scheduled successfully.' }
+    
+    Rails.logger.info "DEBUG: All params: #{params.inspect}"
+    Rails.logger.info "DEBUG: scheduled_at param: #{scheduled_at.inspect}"
+    
+    if scheduled_at.blank?
+      render json: { error: 'scheduled_at parameter is required' }, status: :unprocessable_entity
+      return
+    end
+    
+    begin
+      @newsletter.schedule_for(scheduled_at)
+      render json: { message: 'Newsletter scheduled successfully.' }
+    rescue => e
+      render json: { error: e.message }, status: :unprocessable_entity
+    end
   end
 
   private

@@ -28,6 +28,8 @@ class AuthController < ApplicationController
     user = User.find_by(email: params[:email])
     
     if user&.authenticate(params[:password])
+      SendLoginEmailJob.perform_later(user)
+      
       token = JsonWebToken.encode(user_id: user.id)
       render json: {
         status: { code: 200, message: 'Logged in successfully.' },

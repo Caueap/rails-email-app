@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Login Notification for <%= @user.email %></h1>
+    <p>
+      Hello! We wanted to let you know that someone just logged into your Newsletter App account.
+    </p>
+    <p>
+      <strong>Login Details:</strong>
+      <ul>
+        <li><strong>Time:</strong> <%= @login_time %></li>
+        <li><strong>Account:</strong> <%= @user.email %></li>
+      </ul>
+    </p>
+    <p>
+      If this was you, you can safely ignore this email. If you didn't log in, please secure your account immediately.
+    </p>
+    <p>
+      Visit our app at: <%= @url %>
+    </p>
+    <p>Stay safe and thanks for using our Newsletter App!</p>
+  </body>
+</html>

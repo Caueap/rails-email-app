@@ -13,7 +13,6 @@ class NewsletterMailer < ApplicationMailer
   private
 
   def unsubscribe_url(user, newsletter)
-    # This will be implemented when the unsubscribe functionality is added
     "#{root_url}unsubscribe?user=#{user.id}&newsletter=#{newsletter.id}"
   end
 end
